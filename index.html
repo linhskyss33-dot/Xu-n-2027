@@ -59,15 +59,11 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      background: radial-gradient(circle at center, rgba(160, 28, 56, 0.58) 0%, rgba(45, 7, 18, 0.94) 75%);
-      backdrop-filter: blur(6px);
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      background: radial-gradient(circle at center, rgba(160, 28, 56, 0.72) 0%, rgba(45, 7, 18, 0.96) 78%);
     }
 
-    #countdown-overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+    #countdown-overlay.done {
+      display: none;
     }
 
     #countdown-num {
@@ -78,12 +74,12 @@
       text-shadow:
         0 0 24px rgba(255, 255, 255, 0.85),
         0 0 60px rgba(255, 195, 110, 0.75);
-      animation: popNum 0.92s ease-out infinite;
+      animation: popNum 0.9s ease-out infinite;
     }
 
     @keyframes popNum {
-      0% { transform: scale(0.68); opacity: 0.3; }
-      45% { transform: scale(1.06); opacity: 1; }
+      0% { transform: scale(0.7); opacity: 0.35; }
+      50% { transform: scale(1.06); opacity: 1; }
       100% { transform: scale(0.95); opacity: 0.85; }
     }
 
@@ -123,6 +119,11 @@
       overflow: hidden;
       touch-action: none;
       z-index: 5;
+      display: none;
+    }
+
+    #scene.active {
+      display: block;
     }
 
     #world {
@@ -165,6 +166,11 @@
       color: #ffffff;
       white-space: nowrap;
       pointer-events: none;
+      display: none;
+    }
+
+    .hud-footer.active {
+      display: block;
     }
   </style>
 </head>
@@ -182,7 +188,7 @@
     <div id="world"></div>
   </div>
 
-  <div class="hud-footer">Vuốt hoặc kéo để đổi hướng không gian 3D</div>
+  <div class="hud-footer" id="hud-footer">Vuốt hoặc kéo để đổi hướng không gian 3D</div>
 
   <script>
     (() => {
@@ -200,7 +206,7 @@
       ];
 
       const petalsBox = document.getElementById("petals");
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i < 20; i++) {
         const p = document.createElement("div");
         p.className = "petal";
         const size = 8 + Math.random() * 10;
@@ -214,45 +220,40 @@
 
       const overlay = document.getElementById("countdown-overlay");
       const countEl = document.getElementById("countdown-num");
-      const sequence = ["3", "2", "1"];
-      let step = 0;
-
-      const timer = setInterval(() => {
-        step += 1;
-        if (step < sequence.length) {
-          countEl.textContent = sequence[step];
-        } else {
-          clearInterval(timer);
-          overlay.classList.add("hidden");
-        }
-      }, 950);
-
+      const sceneEl = document.getElementById("scene");
+      const footerEl = document.getElementById("hud-footer");
       const world = document.getElementById("world");
-      const TOTAL = 40;
+
+      const TOTAL = 36;
       const items = [];
+      let rafId = null;
 
       function spreadBounds() {
         return {
-          x: Math.max(window.innerWidth * 0.52, 400),
-          y: Math.max(window.innerHeight * 0.52, 260)
+          x: Math.max(window.innerWidth * 0.45, 320),
+          y: Math.max(window.innerHeight * 0.45, 220)
         };
       }
 
-      for (let i = 0; i < TOTAL; i++) {
-        const el = document.createElement("div");
-        el.className = "fly-wish";
-        el.textContent = WISHES[i % WISHES.length];
-        el.style.fontSize = `${16 + (i % 4) * 4}px`;
-        world.appendChild(el);
-
+      function initItems() {
+        world.innerHTML = "";
+        items.length = 0;
         const b = spreadBounds();
-        items.push({
-          el,
-          x: (Math.random() - 0.5) * b.x * 2,
-          y: (Math.random() - 0.5) * b.y * 2,
-          z: -2100 + (i / TOTAL) * 2700,
-          speedZ: 2.3 + Math.random() * 1.4
-        });
+        for (let i = 0; i < TOTAL; i++) {
+          const el = document.createElement("div");
+          el.className = "fly-wish";
+          el.textContent = WISHES[i % WISHES.length];
+          el.style.fontSize = `${16 + (i % 4) * 3}px`;
+          world.appendChild(el);
+
+          items.push({
+            el,
+            x: (Math.random() - 0.5) * b.x * 2,
+            y: (Math.random() - 0.5) * b.y * 2,
+            z: -1600 + (i / TOTAL) * 2000,
+            speedZ: 2.2 + Math.random() * 1.2
+          });
+        }
       }
 
       let rotX = 0;
@@ -273,8 +274,76 @@
         if (!dragging) return;
         const dx = x - lastX;
         const dy = y - lastY;
-        targetRotY = Math.max(-40, Math.min(40, targetRotY + dx * 0.22));
-        targetRotX = Math.max(-30, Math.min(30, targetRotX - dy * 0.2));
+        targetRotY = Math.max(-35, Math.min(35, targetRotY + dx * 0.2));
+        targetRotX = Math.max(-25, Math.min(25, targetRotX - dy * 0.18));
         lastX = x;
         lastY = y;
       }
+
+      function endDrag() {
+        dragging = false;
+      }
+
+      sceneEl.addEventListener("pointerdown", (e) => startDrag(e.clientX, e.clientY));
+      window.addEventListener("pointermove", (e) => moveDrag(e.clientX, e.clientY));
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+
+      function loop() {
+        if (!dragging) {
+          targetRotX *= 0.95;
+          targetRotY *= 0.95;
+        }
+
+        rotX += (targetRotX - rotX) * 0.08;
+        rotY += (targetRotY - rotY) * 0.08;
+        world.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+
+        const invRot = `rotateY(${(-rotY).toFixed(2)}deg) rotateX(${(-rotX).toFixed(2)}deg)`;
+        const b = spreadBounds();
+
+        for (const it of items) {
+          it.z += it.speedZ;
+          if (it.z > 680) {
+            it.z = -1750 - Math.random() * 350;
+            it.x = (Math.random() - 0.5) * b.x * 2;
+            it.y = (Math.random() - 0.5) * b.y * 2;
+          }
+
+          let opacity = 1;
+          if (it.z < -1250) opacity = (it.z + 1750) / 500;
+          else if (it.z > 420) opacity = (680 - it.z) / 260;
+          opacity = Math.max(0.15, Math.min(1, opacity));
+
+          it.el.style.opacity = opacity.toFixed(2);
+          it.el.style.transform = `translate3d(${it.x}px, ${it.y}px, ${it.z}px) translate(-50%, -50%) ${invRot}`;
+        }
+
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function startShow() {
+        overlay.classList.add("done");
+        sceneEl.classList.add("active");
+        footerEl.classList.add("active");
+        initItems();
+        if (!rafId) loop();
+      }
+
+      const sequence = ["3", "2", "1"];
+      let step = 0;
+      countEl.textContent = sequence[0];
+
+      const timer = setInterval(() => {
+        step += 1;
+        if (step < sequence.length) {
+          countEl.textContent = sequence[step];
+        } else {
+          clearInterval(timer);
+          startShow();
+        }
+      }, 950);
+    })();
+  </script>
+</body>
+</html>
