@@ -3,347 +3,212 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Chúc Mừng Năm Mới 2027 🌸</title>
+  <title>Chúc Mừng Năm Mới 2027</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
+      width: 100%; height: 100%; overflow: hidden;
       font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #ffffff;
+      color: #fff;
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 214, 153, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 82% 28%, rgba(255, 145, 185, 0.30) 0%, transparent 48%),
-        radial-gradient(circle at 50% 85%, rgba(255, 232, 163, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 20% 20%, rgba(255, 214, 153, 0.28), transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(255, 145, 185, 0.30), transparent 48%),
         linear-gradient(155deg, #4b0d1e 0%, #8f1d38 38%, #c94b4b 72%, #e89b4c 100%);
     }
 
-    .petals {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      overflow: hidden;
-    }
-
+    .petals { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
     .petal {
-      position: absolute;
-      top: -10%;
-      border-radius: 100% 0 100% 40%;
-      background: linear-gradient(135deg, #ffe9ef 0%, #ff9ebb 70%, #f56b9a 100%);
-      opacity: 0.78;
-      filter: drop-shadow(0 0 6px rgba(255, 200, 220, 0.5));
-      animation: fall linear infinite;
+      position: absolute; top: -12%; border-radius: 100% 0 100% 40%;
+      background: linear-gradient(135deg, #ffe9ef, #ff9ebb 70%, #f56b9a);
+      opacity: 0.75; animation: fall linear infinite;
     }
-
     @keyframes fall {
-      0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
-      50% { transform: translate3d(38px, 52vh, 0) rotate(180deg); }
-      100% { transform: translate3d(-24px, 110vh, 0) rotate(360deg); }
+      0% { transform: translate(0, -10vh) rotate(0deg); }
+      50% { transform: translate(35px, 52vh) rotate(180deg); }
+      100% { transform: translate(-25px, 112vh) rotate(360deg); }
     }
 
-    #countdown-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      background: radial-gradient(circle at center, rgba(160, 28, 56, 0.72) 0%, rgba(45, 7, 18, 0.96) 78%);
+    #countdown {
+      position: fixed; inset: 0; z-index: 50;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      background: radial-gradient(circle at center, #7c1831 0%, #2a0612 85%);
     }
-
-    #countdown-overlay.done {
-      display: none;
+    #countdown.hide { display: none; }
+    #cd-num {
+      font-size: clamp(130px, 36vw, 260px); font-weight: 900; line-height: 1;
+      text-shadow: 0 0 28px rgba(255,255,255,0.85), 0 0 60px rgba(255,195,110,0.7);
     }
-
-    #countdown-num {
-      font-size: clamp(120px, 34vw, 250px);
-      font-weight: 900;
-      line-height: 1;
-      color: #ffffff;
-      text-shadow:
-        0 0 24px rgba(255, 255, 255, 0.85),
-        0 0 60px rgba(255, 195, 110, 0.75);
-      animation: popNum 0.9s ease-out infinite;
-    }
-
-    @keyframes popNum {
-      0% { transform: scale(0.7); opacity: 0.35; }
-      50% { transform: scale(1.06); opacity: 1; }
-      100% { transform: scale(0.95); opacity: 0.85; }
-    }
-
-    .countdown-sub {
-      font-size: clamp(15px, 3.8vw, 22px);
-      font-weight: 600;
-      color: #fff6e5;
-      text-align: center;
-      padding: 0 18px;
-    }
+    #cd-sub { font-size: clamp(15px, 3.8vw, 22px); font-weight: 600; text-align: center; padding: 0 18px; }
 
     #rotate-hint {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 30;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(55, 10, 24, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 600;
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 30;
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(45, 8, 20, 0.75); border: 1px solid rgba(255,255,255,0.45);
+      white-space: nowrap; pointer-events: none; display: none;
+    }
+    #rotate-hint.show { display: block; }
+    @media (orientation: landscape) { #rotate-hint.show { display: none; } }
+
+    #stage {
+      position: fixed; inset: 0; z-index: 10; overflow: hidden;
+      touch-action: none; display: none;
+    }
+    #stage.show { display: block; }
+
+    .wish {
+      position: absolute; left: 50%; top: 50%;
+      width: max-content;
+      max-width: 90vw;
       white-space: nowrap;
-      pointer-events: none;
-    }
-
-    @media (orientation: landscape) {
-      #rotate-hint { display: none; }
-    }
-
-    #scene {
-      position: fixed;
-      inset: 0;
-      perspective: 950px;
-      overflow: hidden;
-      touch-action: none;
-      z-index: 5;
-      display: none;
-    }
-
-    #scene.active {
-      display: block;
-    }
-
-    #world {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 0;
-      height: 0;
-      transform-style: preserve-3d;
-    }
-
-    .fly-wish {
-      position: absolute;
-      top: 0;
-      left: 0;
-      max-width: min(560px, 78vw);
       text-align: center;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: #ffffff;
-      text-shadow:
-        0 0 10px rgba(255, 255, 255, 0.75),
-        0 0 24px rgba(255, 210, 140, 0.55);
-      will-change: transform, opacity;
-      pointer-events: none;
-      line-height: 1.3;
+      font-weight: 700; line-height: 1.25; color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.7), 0 2px 14px rgba(40,5,15,0.85);
+      pointer-events: none; will-change: transform, opacity;
     }
 
-    .hud-footer {
-      position: fixed;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      z-index: 20;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(55, 10, 24, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      font-size: 12px;
-      color: #ffffff;
-      white-space: nowrap;
-      pointer-events: none;
-      display: none;
+    #footer {
+      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 25;
+      padding: 6px 14px; border-radius: 999px; font-size: 12px;
+      background: rgba(45, 8, 20, 0.7); border: 1px solid rgba(255,255,255,0.35);
+      white-space: nowrap; pointer-events: none; display: none;
     }
-
-    .hud-footer.active {
-      display: block;
-    }
+    #footer.show { display: block; }
   </style>
 </head>
 <body>
   <div class="petals" id="petals"></div>
 
-  <div id="countdown-overlay">
-    <div id="countdown-num">3</div>
-    <div class="countdown-sub">Chào Xuân 2027 • Hãy xoay ngang màn hình để ngắm trọn vẹn</div>
+  <div id="countdown">
+    <div id="cd-num">3</div>
+    <div id="cd-sub">Chào Xuân 2027 • Xoay ngang màn hình để ngắm trọn vẹn</div>
   </div>
 
-  <div id="rotate-hint">↔ Xoay ngang màn hình để trải nghiệm đẹp nhất</div>
-
-  <div id="scene">
-    <div id="world"></div>
-  </div>
-
-  <div class="hud-footer" id="hud-footer">Vuốt hoặc kéo để đổi hướng không gian 3D</div>
+  <div id="rotate-hint">↔ Xoay ngang màn hình để đẹp nhất</div>
+  <div id="stage"></div>
+  <div id="footer">Vuốt hoặc kéo để đổi hướng • Chạm 2 lần để đếm lại</div>
 
   <script>
-    (() => {
-      const WISHES = [
-        "Chúc gia đình ta năm mới 2027 dồi dào sức khỏe, sum vầy và bình an.",
-        "Kính chúc ông bà, cha mẹ luôn mạnh khỏe, sống lâu và vui vầy bên con cháu.",
-        "Chúc mái ấm nhỏ luôn rộn ràng tiếng cười, đong đầy yêu thương mỗi ngày.",
-        "Năm mới vạn sự hanh thông, tài lộc gõ cửa, gia đạo hưng thịnh.",
-        "Chúc anh chị em một năm bứt phá, công việc thuận lợi, ước mơ sớm thành.",
-        "Gửi bạn thân lời chúc 2027 rực rỡ, giữ vững đam mê và gặt hái thành công.",
-        "Chúc hội bạn đi đâu cũng gặp quý nhân, làm gì cũng thắng lớn.",
-        "Mong năm mới bớt âu lo, thêm thật nhiều chuyến đi và kỷ niệm đáng nhớ.",
-        "Chúc tình bạn mình mãi bền chặt, dù xa hay gần vẫn luôn kề vai.",
-        "Xuân sang phúc tới, chúc tất cả người thương một năm trọn vẹn như ý."
-      ];
+    const WISHES = [
+      "Chúc gia đình ta năm mới 2027 dồi dào sức khỏe, sum vầy và bình an.",
+      "Kính chúc ông bà, cha mẹ luôn mạnh khỏe, sống lâu và vui vầy bên con cháu.",
+      "Chúc mái ấm nhỏ luôn rộn ràng tiếng cười, đong đầy yêu thương mỗi ngày.",
+      "Năm mới vạn sự hanh thông, tài lộc gõ cửa, gia đạo hưng thịnh.",
+      "Chúc anh chị em một năm bứt phá, công việc thuận lợi, ước mơ sớm thành.",
+      "Gửi bạn thân lời chúc 2027 rực rỡ, giữ vững đam mê và gặt hái thành công.",
+      "Chúc hội bạn đi đâu cũng gặp quý nhân, làm gì cũng thắng lớn.",
+      "Mong năm mới bớt âu lo, thêm thật nhiều chuyến đi và kỷ niệm đáng nhớ.",
+      "Chúc tình bạn mình mãi bền chặt, dù xa hay gần vẫn luôn kề vai.",
+      "Xuân sang phúc tới, chúc tất cả người thương một năm trọn vẹn như ý."
+    ];
 
-      const petalsBox = document.getElementById("petals");
-      for (let i = 0; i < 20; i++) {
-        const p = document.createElement("div");
-        p.className = "petal";
-        const size = 8 + Math.random() * 10;
-        p.style.width = `${size}px`;
-        p.style.height = `${size * 0.72}px`;
-        p.style.left = `${Math.random() * 100}%`;
-        p.style.animationDuration = `${7 + Math.random() * 8}s`;
-        p.style.animationDelay = `${-Math.random() * 10}s`;
-        petalsBox.appendChild(p);
+    const petals = document.getElementById("petals");
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      const s = 8 + Math.random() * 9;
+      p.style.width = s + "px";
+      p.style.height = (s * 0.72) + "px";
+      p.style.left = (Math.random() * 100) + "%";
+      p.style.animationDuration = (7 + Math.random() * 7) + "s";
+      p.style.animationDelay = (-Math.random() * 10) + "s";
+      petals.appendChild(p);
+    }
+
+    const cdEl = document.getElementById("countdown");
+    const cdNum = document.getElementById("cd-num");
+    const hintEl = document.getElementById("rotate-hint");
+    const stage = document.getElementById("stage");
+    const footer = document.getElementById("footer");
+
+    const COUNT = 10;
+    const nodes = [];
+    let tiltX = 0, tiltY = 0, targetTiltX = 0, targetTiltY = 0;
+    let dragging = false, lx = 0, ly = 0, raf = 0;
+
+    function buildNodes() {
+      stage.innerHTML = "";
+      nodes.length = 0;
+      for (let i = 0; i < COUNT; i++) {
+        const el = document.createElement("div");
+        el.className = "wish";
+        el.textContent = WISHES[i];
+        el.style.fontSize = "clamp(13px, 2.2vw, 22px)";
+        stage.appendChild(el);
+        nodes.push({
+          el,
+          bx: ((i % 3) - 1) * 0.42 + (Math.random() - 0.5) * 0.16,
+          by: (Math.random() - 0.5) * 1.35,
+          z: i / COUNT,
+          speed: 0.0024 + (i % 3) * 0.0005
+        });
       }
+    }
 
-      const overlay = document.getElementById("countdown-overlay");
-      const countEl = document.getElementById("countdown-num");
-      const sceneEl = document.getElementById("scene");
-      const footerEl = document.getElementById("hud-footer");
-      const world = document.getElementById("world");
+    function frame() {
+      if (!dragging) { targetTiltX *= 0.94; targetTiltY *= 0.94; }
+      tiltX += (targetTiltX - tiltX) * 0.1;
+      tiltY += (targetTiltY - tiltY) * 0.1;
 
-      const TOTAL = 36;
-      const items = [];
-      let rafId = null;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
 
-      function spreadBounds() {
-        return {
-          x: Math.max(window.innerWidth * 0.45, 320),
-          y: Math.max(window.innerHeight * 0.45, 220)
-        };
-      }
-
-      function initItems() {
-        world.innerHTML = "";
-        items.length = 0;
-        const b = spreadBounds();
-        for (let i = 0; i < TOTAL; i++) {
-          const el = document.createElement("div");
-          el.className = "fly-wish";
-          el.textContent = WISHES[i % WISHES.length];
-          el.style.fontSize = `${16 + (i % 4) * 3}px`;
-          world.appendChild(el);
-
-          items.push({
-            el,
-            x: (Math.random() - 0.5) * b.x * 2,
-            y: (Math.random() - 0.5) * b.y * 2,
-            z: -1600 + (i / TOTAL) * 2000,
-            speedZ: 2.2 + Math.random() * 1.2
-          });
+      for (const n of nodes) {
+        n.z += n.speed;
+        if (n.z > 1) {
+          n.z = 0.04;
+          n.bx = (Math.random() - 0.5) * 0.95;
+          n.by = (Math.random() - 0.5) * 1.35;
         }
+        const scale = 0.55 + n.z * 0.55;
+        const x = n.bx * (w * 0.28) + tiltX * (0.25 + n.z * 0.45);
+        const y = n.by * (h * 0.34) + tiltY * (0.25 + n.z * 0.45);
+        const alpha = n.z < 0.15 ? n.z / 0.15 : n.z > 0.88 ? (1 - n.z) / 0.12 : 1;
+
+        n.el.style.opacity = Math.max(0, Math.min(1, alpha)).toFixed(2);
+        n.el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${scale.toFixed(2)})`;
       }
+      raf = requestAnimationFrame(frame);
+    }
 
-      let rotX = 0;
-      let rotY = 0;
-      let targetRotX = 0;
-      let targetRotY = 0;
-      let dragging = false;
-      let lastX = 0;
-      let lastY = 0;
+    function startCountdown() {
+      cancelAnimationFrame(raf);
+      stage.classList.remove("show");
+      footer.classList.remove("show");
+      hintEl.classList.remove("show");
+      cdEl.classList.remove("hide");
 
-      function startDrag(x, y) {
-        dragging = true;
-        lastX = x;
-        lastY = y;
-      }
+      const nums = ["3", "2", "1"];
+      let idx = 0;
+      cdNum.textContent = nums[0];
 
-      function moveDrag(x, y) {
-        if (!dragging) return;
-        const dx = x - lastX;
-        const dy = y - lastY;
-        targetRotY = Math.max(-35, Math.min(35, targetRotY + dx * 0.2));
-        targetRotX = Math.max(-25, Math.min(25, targetRotX - dy * 0.18));
-        lastX = x;
-        lastY = y;
-      }
-
-      function endDrag() {
-        dragging = false;
-      }
-
-      sceneEl.addEventListener("pointerdown", (e) => startDrag(e.clientX, e.clientY));
-      window.addEventListener("pointermove", (e) => moveDrag(e.clientX, e.clientY));
-      window.addEventListener("pointerup", endDrag);
-      window.addEventListener("pointercancel", endDrag);
-
-      function loop() {
-        if (!dragging) {
-          targetRotX *= 0.95;
-          targetRotY *= 0.95;
-        }
-
-        rotX += (targetRotX - rotX) * 0.08;
-        rotY += (targetRotY - rotY) * 0.08;
-        world.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-
-        const invRot = `rotateY(${(-rotY).toFixed(2)}deg) rotateX(${(-rotX).toFixed(2)}deg)`;
-        const b = spreadBounds();
-
-        for (const it of items) {
-          it.z += it.speedZ;
-          if (it.z > 680) {
-            it.z = -1750 - Math.random() * 350;
-            it.x = (Math.random() - 0.5) * b.x * 2;
-            it.y = (Math.random() - 0.5) * b.y * 2;
-          }
-
-          let opacity = 1;
-          if (it.z < -1250) opacity = (it.z + 1750) / 500;
-          else if (it.z > 420) opacity = (680 - it.z) / 260;
-          opacity = Math.max(0.15, Math.min(1, opacity));
-
-          it.el.style.opacity = opacity.toFixed(2);
-          it.el.style.transform = `translate3d(${it.x}px, ${it.y}px, ${it.z}px) translate(-50%, -50%) ${invRot}`;
-        }
-
-        rafId = requestAnimationFrame(loop);
-      }
-
-      function startShow() {
-        overlay.classList.add("done");
-        sceneEl.classList.add("active");
-        footerEl.classList.add("active");
-        initItems();
-        if (!rafId) loop();
-      }
-
-      const sequence = ["3", "2", "1"];
-      let step = 0;
-      countEl.textContent = sequence[0];
-
-      const timer = setInterval(() => {
-        step += 1;
-        if (step < sequence.length) {
-          countEl.textContent = sequence[step];
+      const iv = setInterval(() => {
+        idx++;
+        if (idx < nums.length) {
+          cdNum.textContent = nums[idx];
         } else {
-          clearInterval(timer);
-          startShow();
+          clearInterval(iv);
+          cdEl.classList.add("hide");
+          stage.classList.add("show");
+          footer.classList.add("show");
+          hintEl.classList.add("show");
+          buildNodes();
+          frame();
         }
-      }, 950);
-    })();
+      }, 900);
+    }
+
+    stage.addEventListener("pointerdown", (e) => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      targetTiltX = Math.max(-160, Math.min(160, targetTiltX + (e.clientX - lx) * 1.1));
+      targetTiltY = Math.max(-140, Math.min(140, targetTiltY + (e.clientY - ly) * 1.1));
+      lx = e.clientX; ly = e.clientY;
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("pointercancel", () => { dragging = false; });
+    stage.addEventListener("dblclick", startCountdown);
+
+    startCountdown();
   </script>
 </body>
 </html>
