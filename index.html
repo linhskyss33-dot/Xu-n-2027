@@ -26,7 +26,6 @@
         linear-gradient(155deg, #4b0d1e 0%, #8f1d38 38%, #c94b4b 72%, #e89b4c 100%);
     }
 
-    /* Lớp cánh hoa xuân bay nhẹ trên nền */
     .petals {
       position: fixed;
       inset: 0;
@@ -46,18 +45,11 @@
     }
 
     @keyframes fall {
-      0% {
-        transform: translate3d(0, -5vh, 0) rotate(0deg);
-      }
-      50% {
-        transform: translate3d(38px, 52vh, 0) rotate(180deg);
-      }
-      100% {
-        transform: translate3d(-24px, 110vh, 0) rotate(360deg);
-      }
+      0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+      50% { transform: translate3d(38px, 52vh, 0) rotate(180deg); }
+      100% { transform: translate3d(-24px, 110vh, 0) rotate(360deg); }
     }
 
-    /* Màn hình đếm ngược 3 - 2 - 1 */
     #countdown-overlay {
       position: fixed;
       inset: 0;
@@ -67,10 +59,9 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      background:
-        radial-gradient(circle at center, rgba(160, 28, 56, 0.55) 0%, rgba(45, 7, 18, 0.92) 75%);
+      background: radial-gradient(circle at center, rgba(160, 28, 56, 0.58) 0%, rgba(45, 7, 18, 0.94) 75%);
       backdrop-filter: blur(6px);
-      transition: opacity 0.65s ease, visibility 0.65s ease;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
 
     #countdown-overlay.hidden {
@@ -87,13 +78,12 @@
       text-shadow:
         0 0 24px rgba(255, 255, 255, 0.85),
         0 0 60px rgba(255, 195, 110, 0.75);
-      transform: scale(0.75);
       animation: popNum 0.92s ease-out infinite;
     }
 
     @keyframes popNum {
-      0% { transform: scale(0.65); opacity: 0.25; }
-      45% { transform: scale(1.08); opacity: 1; }
+      0% { transform: scale(0.68); opacity: 0.3; }
+      45% { transform: scale(1.06); opacity: 1; }
       100% { transform: scale(0.95); opacity: 0.85; }
     }
 
@@ -101,12 +91,10 @@
       font-size: clamp(15px, 3.8vw, 22px);
       font-weight: 600;
       color: #fff6e5;
-      letter-spacing: 0.6px;
       text-align: center;
       padding: 0 18px;
     }
 
-    /* Gợi ý xoay ngang màn hình khi đang ở portrait */
     #rotate-hint {
       position: fixed;
       top: 14px;
@@ -125,12 +113,9 @@
     }
 
     @media (orientation: landscape) {
-      #rotate-hint {
-        display: none;
-      }
+      #rotate-hint { display: none; }
     }
 
-    /* Không gian 3D */
     #scene {
       position: fixed;
       inset: 0;
@@ -188,6 +173,10 @@
 
   <div id="countdown-overlay">
     <div id="countdown-num">3</div>
+    <div class="countdown-sub">Chào Xuân 2027 • Hãy xoay ngang màn hình để ngắm trọn vẹn</div>
+  </div>
+
+  <div id="rotate-hint">↔ Xoay ngang màn hình để trải nghiệm đẹp nhất</div>
 
   <div id="scene">
     <div id="world"></div>
@@ -195,9 +184,8 @@
 
   <div class="hud-footer">Vuốt hoặc kéo để đổi hướng không gian 3D</div>
 
-    <script>
+  <script>
     (() => {
-      // 10 câu lời chúc dành cho gia đình và bạn bè
       const WISHES = [
         "Chúc gia đình ta năm mới 2027 dồi dào sức khỏe, sum vầy và bình an.",
         "Kính chúc ông bà, cha mẹ luôn mạnh khỏe, sống lâu và vui vầy bên con cháu.",
@@ -211,7 +199,6 @@
         "Xuân sang phúc tới, chúc tất cả người thương một năm trọn vẹn như ý."
       ];
 
-      // Tạo cánh hoa đào/mai rơi nhẹ
       const petalsBox = document.getElementById("petals");
       for (let i = 0; i < 24; i++) {
         const p = document.createElement("div");
@@ -225,7 +212,6 @@
         petalsBox.appendChild(p);
       }
 
-      // Đếm ngược 3 -> 2 -> 1
       const overlay = document.getElementById("countdown-overlay");
       const countEl = document.getElementById("countdown-num");
       const sequence = ["3", "2", "1"];
@@ -241,7 +227,6 @@
         }
       }, 950);
 
-      // Khởi tạo chữ 3D màu trắng
       const world = document.getElementById("world");
       const TOTAL = 40;
       const items = [];
@@ -270,7 +255,6 @@
         });
       }
 
-      // Vuốt / kéo để đổi hướng 3D (hỗ trợ cả cảm ứng lẫn chuột)
       let rotX = 0;
       let rotY = 0;
       let targetRotX = 0;
@@ -294,50 +278,3 @@
         lastX = x;
         lastY = y;
       }
-
-      function endDrag() {
-        dragging = false;
-      }
-
-      window.addEventListener("pointerdown", (e) => startDrag(e.clientX, e.clientY));
-      window.addEventListener("pointermove", (e) => moveDrag(e.clientX, e.clientY));
-      window.addEventListener("pointerup", endDrag);
-      window.addEventListener("pointercancel", endDrag);
-
-      function loop() {
-        if (!dragging) {
-          targetRotX *= 0.95;
-          targetRotY *= 0.95;
-        }
-
-        rotX += (targetRotX - rotX) * 0.08;
-        rotY += (targetRotY - rotY) * 0.08;
-        world.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-
-        const invRot = `rotateY(${(-rotY).toFixed(2)}deg) rotateX(${(-rotX).toFixed(2)}deg)`;
-        const b = spreadBounds();
-
-        for (const it of items) {
-          it.z += it.speedZ;
-          if (it.z > 760) {
-            it.z = -2000 - Math.random() * 400;
-            it.x = (Math.random() - 0.5) * b.x * 2;
-            it.y = (Math.random() - 0.5) * b.y * 2;
-          }
-
-          let opacity = 1;
-          if (it.z < -1450) opacity = (it.z + 2050) / 600;
-          else if (it.z > 460) opacity = (760 - it.z) / 300;
-          opacity = Math.max(0, Math.min(1, opacity));
-
-          it.el.style.opacity = opacity.toFixed(2);
-          it.el.style.transform = `translate3d(${it.x}px, ${it.y}px, ${it.z}px) translate(-50%, -50%) ${invRot}`;
-        }
-
-        requestAnimationFrame(loop);
-      }
-
-      loop();
-    })();
-  </script>
-
