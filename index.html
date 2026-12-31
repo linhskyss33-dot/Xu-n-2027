@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Chúc Mừng Năm Mới 2027 🌸</title>
+  <title>Chúc Mừng Năm Mới 2027 🌸🌼</title>
   <style>
     * {
       box-sizing: border-box;
@@ -19,12 +19,69 @@
       overflow: hidden;
       font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: #ffffff;
+      /* Nền mùa xuân: ánh mai vàng + đào hồng + sắc đỏ ấm */
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 214, 153, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 82% 28%, rgba(255, 145, 185, 0.30) 0%, transparent 48%),
-        linear-gradient(155deg, #4b0d1e 0%, #8f1d38 38%, #c94b4b 72%, #e89b4c 100%);
+        radial-gradient(circle at 18% 22%, rgba(255, 224, 102, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 84% 24%, rgba(255, 158, 194, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 50% 82%, rgba(255, 200, 92, 0.24) 0%, transparent 55%),
+        linear-gradient(155deg, #3d0918 0%, #7d1832 36%, #b83b46 72%, #df8d3e 100%);
     }
 
+    /* Cụm hoa mai & hoa đào trang trí cố định trên nền */
+    .blossom-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .blossom-cluster {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.26;
+      filter: blur(1px);
+    }
+
+    .cluster-mai-tl {
+      width: 280px;
+      height: 280px;
+      top: -70px;
+      left: -60px;
+      background:
+        radial-gradient(circle at 35% 35%, #fff3a1 0%, #ffd43b 45%, transparent 72%),
+        radial-gradient(circle at 75% 60%, #ffe680 0%, #f59f00 45%, transparent 72%);
+    }
+
+    .cluster-dao-tr {
+      width: 310px;
+      height: 310px;
+      top: -80px;
+      right: -70px;
+      background:
+        radial-gradient(circle at 40% 35%, #ffe3ec 0%, #ff8fab 48%, transparent 74%),
+        radial-gradient(circle at 72% 68%, #ffc2d1 0%, #fb6f92 45%, transparent 72%);
+    }
+
+    .cluster-mai-br {
+      width: 260px;
+      height: 260px;
+      bottom: -80px;
+      right: -50px;
+      background:
+        radial-gradient(circle at 45% 45%, #fff099 0%, #fcc419 50%, transparent 74%);
+    }
+
+    .cluster-dao-bl {
+      width: 250px;
+      height: 250px;
+      bottom: -75px;
+      left: -55px;
+      background:
+        radial-gradient(circle at 55% 45%, #ffd6e0 0%, #ff758f 50%, transparent 74%);
+    }
+
+    /* Cánh hoa mai (vàng) & hoa đào (hồng) rơi */
     .petals {
       position: fixed;
       inset: 0;
@@ -36,18 +93,28 @@
     .petal {
       position: absolute;
       top: -12%;
-      border-radius: 100% 0 100% 40%;
-      background: linear-gradient(135deg, #ffe9ef 0%, #ff9ebb 70%, #f56b9a 100%);
-      opacity: 0.78;
+      border-radius: 100% 0 100% 45%;
+      opacity: 0.85;
       animation: fall linear infinite;
     }
 
-    @keyframes fall {
-      0% { transform: translate(0, -10vh) rotate(0deg); }
-      50% { transform: translate(35px, 52vh) rotate(180deg); }
-      100% { transform: translate(-25px, 112vh) rotate(360deg); }
+    .petal.mai {
+      background: linear-gradient(135deg, #fff9db 0%, #ffe066 65%, #f59f00 100%);
+      box-shadow: 0 0 8px rgba(255, 224, 102, 0.45);
     }
 
+    .petal.dao {
+      background: linear-gradient(135deg, #fff0f6 0%, #ffacc7 65%, #f06595 100%);
+      box-shadow: 0 0 8px rgba(255, 158, 194, 0.45);
+    }
+
+    @keyframes fall {
+      0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+      50%  { transform: translate3d(36px, 52vh, 0) rotate(180deg); }
+      100% { transform: translate3d(-28px, 112vh, 0) rotate(360deg); }
+    }
+
+    /* Màn hình đếm ngược 3 - 2 - 1 */
     #countdown {
       position: fixed;
       inset: 0;
@@ -57,7 +124,10 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      background: radial-gradient(circle at center, #7c1831 0%, #2a0612 85%);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 212, 59, 0.2), transparent 45%),
+        radial-gradient(circle at 75% 25%, rgba(255, 143, 171, 0.22), transparent 45%),
+        radial-gradient(circle at center, #78152e 0%, #260510 88%);
     }
 
     #countdown.hide {
@@ -65,10 +135,19 @@
     }
 
     #cd-num {
-      font-size: clamp(130px, 36vw, 260px);
+      font-size: clamp(132px, 36vw, 265px);
       font-weight: 900;
       line-height: 1;
-      text-shadow: 0 0 28px rgba(255, 255, 255, 0.85), 0 0 60px rgba(255, 195, 110, 0.7);
+      text-shadow:
+        0 0 24px rgba(255, 255, 255, 0.9),
+        0 0 58px rgba(255, 212, 59, 0.65);
+      animation: pulseNum 0.9s ease-out infinite;
+    }
+
+    @keyframes pulseNum {
+      0%   { transform: scale(0.72); opacity: 0.35; }
+      50%  { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(0.96); opacity: 0.88; }
     }
 
     #cd-sub {
@@ -76,33 +155,50 @@
       font-weight: 600;
       text-align: center;
       padding: 0 18px;
+      color: #fff8e7;
     }
 
-    #rotate-hint {
+    /* Tiêu đề & gợi ý xoay ngang */
+    .header-bar {
       position: fixed;
       top: 14px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 30;
-      padding: 7px 14px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      width: 94%;
+    }
+
+    .header-bar.show {
+      display: flex;
+    }
+
+    .title-pill {
+      font-size: clamp(16px, 3.6vw, 24px);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 14px rgba(38, 5, 16, 0.85);
+    }
+
+    #rotate-hint {
+      padding: 5px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      background: rgba(45, 8, 20, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(45, 8, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.42);
       white-space: nowrap;
-      pointer-events: none;
-      display: none;
-    }
-
-    #rotate-hint.show {
-      display: block;
     }
 
     @media (orientation: landscape) {
-      #rotate-hint.show { display: none; }
+      #rotate-hint { display: none; }
     }
 
+    /* Vùng chữ bay nối đuôi theo chiều sâu */
     #stage {
       position: fixed;
       inset: 0;
@@ -127,7 +223,9 @@
       font-weight: 700;
       letter-spacing: 0.4px;
       color: #ffffff;
-      text-shadow: 0 0 12px rgba(255, 255, 255, 0.75), 0 2px 14px rgba(35, 4, 12, 0.85);
+      text-shadow:
+        0 0 12px rgba(255, 255, 255, 0.78),
+        0 2px 16px rgba(35, 4, 12, 0.88);
       pointer-events: none;
       will-change: transform, opacity;
     }
@@ -141,7 +239,7 @@
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 12px;
-      background: rgba(45, 8, 20, 0.7);
+      background: rgba(45, 8, 20, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.35);
       white-space: nowrap;
       pointer-events: none;
@@ -154,60 +252,72 @@
   </style>
 </head>
 <body>
+  <div class="blossom-layer">
+    <div class="blossom-cluster cluster-mai-tl"></div>
+    <div class="blossom-cluster cluster-dao-tr"></div>
+    <div class="blossom-cluster cluster-mai-br"></div>
+    <div class="blossom-cluster cluster-dao-bl"></div>
+  </div>
+
   <div class="petals" id="petals"></div>
 
   <div id="countdown">
     <div id="cd-num">3</div>
-    <div id="cd-sub">Chào Xuân 2027 • Xoay ngang màn hình để ngắm trọn vẹn</div>
+    <div id="cd-sub">Chúc Mừng Năm Mới 2027 • Xoay ngang màn hình để ngắm trọn vẹn</div>
   </div>
 
-  <div id="rotate-hint">↔ Xoay ngang màn hình để đẹp nhất</div>
+  <div class="header-bar" id="header-bar">
+    <div class="title-pill">Chúc Mừng Năm Mới 2027 🌸🌼</div>
+    <div id="rotate-hint">↔ Xoay ngang màn hình để đẹp nhất</div>
+  </div>
+
   <div id="stage"></div>
   <div id="footer">Vuốt hoặc kéo để đổi hướng • Chạm 2 lần để đếm lại</div>
 
   <script>
     (() => {
-      // 10 câu lời chúc rút gọn cho gia đình & bạn bè
+      // 10 câu lời chúc năm mới cho gia đình & bạn bè
       const WISHES = [
+        "Chúc Mừng Năm Mới 2027 🎆",
         "Gia đình sum vầy, bình an 🌸",
-        "Ông bà cha mẹ mạnh khỏe 🏮",
-        "Mái ấm luôn rộn tiếng cười 💖",
+        "Ông bà cha mẹ mạnh khỏe 🌼",
+        "Mái ấm rộn ràng tiếng cười 💖",
         "Vạn sự hanh thông, tài lộc 🧧",
         "Anh chị em bứt phá 2027 ✨",
         "Bạn thân rực rỡ, thành công 🌟",
         "Hội bạn đi đâu cũng thắng lớn 🎉",
         "Bớt âu lo, thêm chuyến đi 🧳",
-        "Tình bạn bền chặt mãi nhé 🤝",
-        "Xuân 2027 trọn vẹn như ý 🎆"
+        "Xuân sang phúc tới, như ý 🌺"
       ];
 
+      // Cánh hoa mai vàng & hoa đào hồng rơi
       const petals = document.getElementById("petals");
-      for (let i = 0; i < 18; i++) {
+      for (let i = 0; i < 24; i++) {
         const p = document.createElement("div");
-        p.className = "petal";
-        const s = 8 + Math.random() * 9;
-        p.style.width = s + "px";
-        p.style.height = (s * 0.72) + "px";
+        p.className = "petal " + (i % 2 === 0 ? "mai" : "dao");
+        const size = 8 + Math.random() * 10;
+        p.style.width = size + "px";
+        p.style.height = (size * 0.72) + "px";
         p.style.left = (Math.random() * 100) + "%";
-        p.style.animationDuration = (7 + Math.random() * 7) + "s";
+        p.style.animationDuration = (6.5 + Math.random() * 7.5) + "s";
         p.style.animationDelay = (-Math.random() * 10) + "s";
         petals.appendChild(p);
       }
 
       const cdEl = document.getElementById("countdown");
       const cdNum = document.getElementById("cd-num");
-      const hintEl = document.getElementById("rotate-hint");
+      const headerBar = document.getElementById("header-bar");
       const stage = document.getElementById("stage");
       const footer = document.getElementById("footer");
 
-      // Chia 30 phần tử theo 3 tầng độ sâu nối đuôi (3 vòng x 10 câu)
+      // Các làn bay nối đuôi theo chiều sâu (giống cảm giác Chuc-em-2027)
       const TOTAL = 30;
       const LANES = [
-        { x: -0.52, y: -0.45 },
-        { x: 0.52,  y: -0.35 },
-        { x: 0.0,   y: -0.15 },
-        { x: -0.48, y: 0.15 },
-        { x: 0.48,  y: 0.25 },
+        { x: -0.52, y: -0.44 },
+        { x: 0.52,  y: -0.34 },
+        { x: 0.0,   y: -0.14 },
+        { x: -0.48, y: 0.16 },
+        { x: 0.48,  y: 0.26 },
         { x: 0.0,   y: 0.48 }
       ];
 
@@ -231,8 +341,8 @@
             laneIndex: i % LANES.length,
             bx: lane.x,
             by: lane.y,
-            z: i / TOTAL, // 0 = xa, 1 = gần
-            speed: 0.0026
+            z: i / TOTAL,
+            speed: 0.0028
           });
         }
       }
@@ -258,7 +368,6 @@
             n.by = LANES[n.laneIndex].y;
           }
 
-          // Thu phóng mượt và giữ chữ nằm ngang, ít chồng nhau
           const scale = 0.45 + n.z * 0.72;
           const spreadX = isLandscape ? w * 0.36 : w * 0.24;
           const spreadY = isLandscape ? h * 0.32 : h * 0.36;
@@ -282,7 +391,7 @@
         cancelAnimationFrame(raf);
         stage.classList.remove("show");
         footer.classList.remove("show");
-        hintEl.classList.remove("show");
+        headerBar.classList.remove("show");
         cdEl.classList.remove("hide");
 
         const nums = ["3", "2", "1"];
@@ -298,7 +407,7 @@
             cdEl.classList.add("hide");
             stage.classList.add("show");
             footer.classList.add("show");
-            hintEl.classList.add("show");
+            headerBar.classList.add("show");
             buildNodes();
             frame();
           }
